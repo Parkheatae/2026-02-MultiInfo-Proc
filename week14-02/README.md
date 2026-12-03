@@ -1,0 +1,22 @@
+주파수 영역에서의 필터링
+
+- 순서
+  - 주파수 변환
+  - fftshift (스펙트럼 이동)
+    - lowpass
+      - 저주파 부분의 이미지만 통과
+      - 블러링 효과
+    - highpass, gaussian, butterworth 필터 적용
+      - 고주파 부분의 이미지를 통과
+      - sharpening 효과
+      - 급격한 필터의 변화 (0->1, 1->0)는 ring 패턴을 생성
+        - 필터의 변화를 완만하게 만들기위해서
+          - gaussian과 butterworth 적용
+    - 계산된 마스트를 spectrum 에 곱 (elementwise product)
+  - ifftshift (스펙트럼 복원)
+  - 주파수 역변환
+  - convertScaleAbs() 적용 : image를 uint8로 변환, saturation
+- DCT 변환
+  - DFT 변환 실수와 허수부분으로 구성
+  - DCT에서는 실수만 적용
+    - 계산이 빠르고, 실수 연산으로 처리
